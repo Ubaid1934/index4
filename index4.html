@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Combined Grid Layout</title>
+  <style>
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header"
+        "sidebar"
+        "main"
+        "footer";
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto auto;
+      gap: 10px;
+      padding: 10px;
+      min-height: 100vh;
+    }
+
+   
+    header, aside, main, footer {
+      padding: 20px;
+      font-weight: bold;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 6px;
+    }
+
+
+    header:hover,
+    aside:hover,
+    main:hover,
+    footer:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    header {
+      grid-area: header;
+      background-color: #4caf50;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    aside {
+      grid-area: sidebar;
+      background-color: #f4f4f4;
+    }
+
+    main {
+      grid-area: main;
+      background-color: #ddd;
+    }
+
+    footer {
+      grid-area: footer;
+      background-color: #333;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-auto-rows: 100px;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .box {
+      background-color: #4caf50;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    
+    @media (min-width: 600px) and (max-width: 899px) {
+      
+      .container {
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main"
+          "footer";
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 900px) {
+     
+      .container {
+        grid-template-areas:
+          "header header"
+          "sidebar main"
+          "footer footer";
+        grid-template-columns: 250px 1fr;
+        grid-template-rows: auto 1fr auto;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>Header</header>
+    <aside>
+      Sidebar
+      <p>Links or info</p>
+    </aside>
+    <main>
+      <h2>Main Content</h2>
+      
+      <div class="grid-container">
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+        <div class="box">Box 4</div>
+        <div class="box">Box 5</div>
+        <div class="box">Box 6</div>
+      </div>
+    </main>
+    <footer>Footer</footer>
+  </div>
+
+</body>
+</html>
+
